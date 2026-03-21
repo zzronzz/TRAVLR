@@ -1,0 +1,17 @@
+[
+{
+"name": "Gale Reef",
+"image": "/images/reef1.jpg",
+"description": "Gale Reef is a beautiful tropical destination known for coral formations and marine life."
+},
+{
+"name": "Dawson’s Reef",
+"image": "/images/reef2.jpg",
+"description": "Dawson’s Reef offers crystal clear waters and scenic underwater exploration."
+},
+{
+"name": "Claire’s Reef",
+"image": "/images/reef3.jpg",
+"description": "Claire’s Reef is famous for calm diving conditions and colorful sea life."
+}
+]
