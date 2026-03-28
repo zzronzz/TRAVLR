@@ -3,6 +3,7 @@ const path = require('path');
 const handlebars = require('hbs');
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
+require('./app_server/models/db');
 
 const app = express();
 const port = 3000;
