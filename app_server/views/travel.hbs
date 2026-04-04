@@ -11,9 +11,9 @@
                         <ul id="sites">
                             {{#each trips}}
                                 <li>
-                                    <a href="/travel">
-                                        <img src="{{image}}" alt="Img">
-                                    </a>
+                                    <a href="/api/trips/{{code}}">
+                                       <img src="{{image}}" alt="Img">
+                                   </a>
                                     <h2>{{name}}</h2>
                                     <p>{{description}}</p>
                                 </li>

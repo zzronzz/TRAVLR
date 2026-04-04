@@ -3,7 +3,8 @@ const path = require('path');
 const handlebars = require('hbs');
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
-require('./app_server/models/db');
+const apiRoutes = require('./app_api/routes/index');
+require('./app_api/models/db');
 
 const app = express();
 const port = 3000;
@@ -20,6 +21,7 @@ app.get('/test', (req, res) => {
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
+app.use('/api', apiRoutes);
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
