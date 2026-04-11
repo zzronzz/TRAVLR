@@ -1,0 +1,50 @@
+<!-- Card container for displaying a single trip -->
+<div class="card mb-3 shadow-sm" *ngIf="trip">
+
+  <!-- Trip image display -->
+  <!-- Cleans image path to ensure correct asset loading -->
+  <img 
+    *ngIf="trip?.image"
+    [src]="'assets/images/' + trip.image.replace('/images/', '').replace('assets', '')"
+    class="card-img-top"
+    alt="trip image">
+
+  <!-- Card body with trip details -->
+  <div class="card-body">
+
+    <!-- Trip name -->
+    <h5 class="card-title">{{ trip.name }}</h5>
+
+    <!-- Trip length and resort -->
+    <p class="card-text">
+      {{ trip.length }} | {{ trip.resort }}
+    </p>
+
+    <!-- Price formatted as currency -->
+    <p class="card-text">
+      <strong>{{ trip.perPerson | currency:'USD' }}</strong>
+    </p>
+
+    <!-- Trip description -->
+    <p class="card-text">
+      {{ trip.description }}
+    </p>
+
+    <!-- Edit button -->
+    <!-- Triggers edit mode by saving trip to localStorage -->
+    <button 
+      class="btn btn-warning btn-sm mt-2 me-2" 
+      (click)="editTrip(trip)">
+      Edit
+    </button>
+
+    <!-- Delete button -->
+    <!-- Calls deleteTrip method with trip ID -->
+    <button 
+      class="btn btn-danger btn-sm mt-2" 
+      (click)="deleteTrip(trip._id)">
+      Delete
+    </button>
+
+  </div>
+</div>

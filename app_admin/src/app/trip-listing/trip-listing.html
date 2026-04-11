@@ -1,0 +1,10 @@
+<div class="container mt-3">
+  <div class="row">
+    <div *ngFor="let trip of (trips$ | async)" class="col-md-4">
+      <app-trip-card [trip]="{
+        ...trip,
+        image: 'assets' + trip.image
+      }"></app-trip-card>
+    </div>
+  </div>
+</div>
