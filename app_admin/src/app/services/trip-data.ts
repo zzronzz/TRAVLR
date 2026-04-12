@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { User } from '../models/user';
+import { AuthResponse } from '../models/auth-response';
 
 // Service used to communicate with Express backend API
 @Injectable({
@@ -35,5 +37,26 @@ export class TripDataService {
   // Called when user edits and submits a trip
   updateTrip(id: string, trip: any) {
     return this.http.put(`${this.apiBaseUrl}/trips/${id}`, trip);
+  }
+
+  // LOGIN: Call backend login endpoint and return JWT
+  login(user: User, passwd: string): Observable<AuthResponse> {
+    return this.handleAuthAPICall('login', user, passwd);
+  }
+
+  // REGISTER: Call backend register endpoint and return JWT
+  register(user: User, passwd: string): Observable<AuthResponse> {
+    return this.handleAuthAPICall('register', user, passwd);
+  }
+
+  // Helper method for login/register API calls
+  private handleAuthAPICall(endpoint: string, user: User, passwd: string): Observable<AuthResponse> {
+    const formData = {
+      name: user.name,
+      email: user.email,
+      password: passwd
+    };
+
+    return this.http.post<AuthResponse>(`${this.apiBaseUrl}/${endpoint}`, formData);
   }
 }

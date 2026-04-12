@@ -1,0 +1,14 @@
+<nav class="navbar navbar-light bg-light px-3">
+
+  <!-- Logo -->
+  <a class="navbar-brand d-flex align-items-center" routerLink="">
+    <img src="assets/images/logo.png" alt="Travlr Getaways" height="100">
+  </a>
+
+  <!-- Right side controls -->
+  <div class="ms-auto d-flex align-items-center">
+    <a *ngIf="!isLoggedIn()" routerLink="/login" class="btn btn-outline-primary me-2">Login</a>
+    <a *ngIf="isLoggedIn()" (click)="onLogout()" class="btn btn-outline-danger">Logout</a>
+  </div>
+
+</nav>

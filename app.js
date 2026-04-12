@@ -4,8 +4,18 @@ const path = require('path');
 const handlebars = require('hbs');
 const cors = require('cors');
 
+// Load environment variables FIRST
+require('dotenv').config();
+
 // Initialize MongoDB connection
 require('./app_api/models/db');
+
+// Load models BEFORE anything that uses them
+require('./app_api/models/user');
+
+// Passport must come AFTER models
+const passport = require('passport');
+require('./app_api/config/passport');
 
 // Import route handlers
 const indexRouter = require('./app_server/routes/index');
@@ -42,6 +52,9 @@ app.use(express.urlencoded({ extended: true }));
 
 // Serve static files from public directory
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Initialize passport AFTER middleware
+app.use(passport.initialize());
 
 // Application routes
 // Server-rendered pages
